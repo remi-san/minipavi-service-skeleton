@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Container;
-use MiniPaviService\Core\Context\ContextSerializer;
-use MiniPaviService\Core\Service;
-use MiniPaviService\Core\Sessions;
+use MiniPaviService\Http\KernelBuilder;
 use MiniPaviService\Minitel\FunctionKey;
 use MiniPaviService\Testing\ServiceTester;
 use PHPUnit\Framework\TestCase;
@@ -22,12 +20,7 @@ final class HomeTest extends TestCase
     protected function setUp(): void
     {
         $container = Container::build();
-        $router = $container->router();
-        $serializer = new ContextSerializer($router);
-        $this->tester = new ServiceTester(
-            new Service(new Sessions($serializer, $router), $container->messages()),
-            $serializer,
-        );
+        $this->tester = ServiceTester::for(KernelBuilder::for($container->router(), $container->messages()));
     }
 
     public function testAsksForTheNameOnConnection(): void

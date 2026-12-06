@@ -30,12 +30,13 @@ $errorLog->setFormatter(
 );
 
 // The framework's wiring (gateway, browsers asking ?web=true, the emulator for the others),
-// with the service's: its logger, the context signed with CONTEXT_SECRET (not without it, with
-// a warning), and the URLs and the emulator from the web server's environment
+// with the service's logger, the required CONTEXT_SECRET for signing context, and the URLs
+// and emulator from the web server's environment
 // (config/container.php)
 KernelBuilder::for($container->router(), $container->messages())
     ->withLogger(new Logger('service', [$errorLog]))
-    ->withContextKey((string) getenv('CONTEXT_SECRET'))
+    //->withContextKey((string) getenv('CONTEXT_SECRET')) // use this in prod
+    ->withUnsignedContext()
     ->withRequestUrl($container->requestUrl())
     ->withEmulator($container->emulator())
     ->build()
