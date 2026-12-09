@@ -76,7 +76,7 @@ on the home page, pick it in the directory (*Guide*), or make it the gateway's d
 (`MINIPAVI_DEFAULT_URL=http://services/MYSERVICE/` in the stack's `.env`).
 
 It's also published on this computer only, at http://localhost:8383/, where
-http://localhost:8383/?web=true shows its pages in HTML. Another port is given when starting it
+http://localhost:8383/web shows its pages in HTML. Another port is given when starting it
 (`SERVICE_PORT=8384 docker compose up -d`), or in `.env` (`SERVICE_PORT=8384`). This works
 while the stack is stopped, as long as its `minipavi` network exists (it's removed by the
 stack's `docker compose down`).

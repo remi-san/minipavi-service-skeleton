@@ -29,7 +29,7 @@ $errorLog->setFormatter(
     ),
 );
 
-// The framework's wiring (gateway, browsers asking ?web=true, the emulator for the others),
+// The framework's wiring (gateway, browsers asking /web, the emulator for the others),
 // with the service's logger, the required CONTEXT_SECRET for signing context, and the URLs
 // and emulator from the web server's environment
 // (config/container.php)
