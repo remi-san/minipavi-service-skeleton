@@ -5,11 +5,14 @@
 **`remi-san/minipavi-service-skeleton`**: the Minitel service to start from (`composer
 create-project`), built on the MiniPavi service framework,
 [remi-san/minipavi-service](https://github.com/remi-san/minipavi-service). Its README
-(`README.md`) says how to create a service and what is in it. The framework's README
-(`vendor/remi-san/minipavi-service/README.md`) documents its API and the page XML format.
+(`README.md`) says how to create a service, and its `docs/` take a developer from there to a
+service of their own (structure, first screen, checks, running locally, deploying). The
+framework's `docs/` (`vendor/remi-san/minipavi-service/docs/`) document its API and the page
+XML format: link to them rather than repeat them; when the skeleton changes, update the docs
+it affects.
 
 What `composer create-project` copies is the service someone starts from: keep it small,
-working and commented, and keep anything else (this file, the README, CI) out of it through
+working and commented, and keep anything else (this file, the README, `docs/`, CI) out of it through
 `.gitattributes` (`export-ignore`).
 
 It requires the framework's `^0.3` releases: CI checks it with `composer.lock`, and with the

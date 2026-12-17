@@ -2,7 +2,8 @@
 <!--
 Home page of the service: asks for the user's name, and greets them ({{name}}, given by
 App\Controller\HomeController, '' before the user types it). The page format is documented in
-the framework's README.md; `composer lint` checks it, and
+the framework's docs/pages.md (vendor/remi-san/minipavi-service/docs/); `composer lint` checks
+it, and
 `vendor/bin/minipavi preview config/pages/home.xml data.json` shows it, with the data of a JSON
 file, e.g. {"name": "Ada"}.
 -->

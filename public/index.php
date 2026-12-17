@@ -14,7 +14,7 @@ require __DIR__ . '/../vendor/autoload.php';
 // and the stack's PHP configuration)
 error_reporting(E_ERROR);
 
-// Errors and connections go to PHP's error log (docker compose logs services), with Monolog: a
+// Errors and connections go to PHP's error log (docker compose logs php), with Monolog: a
 // line per record, the exception's trace included (error_log() adds the date)
 $errorLog = new ErrorLogHandler();
 $errorLog->setFormatter(
