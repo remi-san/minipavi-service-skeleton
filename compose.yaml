@@ -25,6 +25,9 @@ services:
     environment:
       # Key signing the context given to the gateway (in .env, beside this file)
       CONTEXT_SECRET: ${CONTEXT_SECRET:-}
+      # Public URL of the service; without it, each request's host (config/container.php)
+      SERVICE_URL: ${SERVICE_URL:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     volumes:
       # The service's folder as it is, vendor/ included: a change is served right away
       - ./:/var/www/app:ro
