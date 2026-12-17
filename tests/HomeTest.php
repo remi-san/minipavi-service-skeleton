@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Container;
-use MiniPaviService\Http\KernelBuilder;
 use MiniPaviService\Minitel\FunctionKey;
 use MiniPaviService\Testing\ServiceTester;
 use PHPUnit\Framework\TestCase;
@@ -19,10 +18,8 @@ final class HomeTest extends TestCase
 
     protected function setUp(): void
     {
-        $container = Container::build();
-        $this->tester = ServiceTester::for(
-            KernelBuilder::for($container->router(), $container->messages())->withUnsignedContext(),
-        );
+        // The context isn't signed: the tests need no CONTEXT_SECRET
+        $this->tester = ServiceTester::for(Container::build()->kernelBuilder()->withUnsignedContext());
     }
 
     public function testAsksForTheNameOnConnection(): void

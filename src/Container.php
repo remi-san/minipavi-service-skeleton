@@ -5,13 +5,11 @@ declare(strict_types=1);
 namespace App;
 
 use DI\ContainerBuilder;
-use MiniPaviService\Core\Routing\Router;
-use MiniPaviService\Http\Emulator\EmulatorConfig;
-use MiniPaviService\Message\Messages;
+use MiniPaviService\Http\KernelBuilder;
 
 /**
- * The service's objects, built by PHP-DI from config/container.php, typed: what
- * public/index.php and the tests need
+ * The service's objects, built by PHP-DI from config/container.php, typed: its KernelBuilder,
+ * which public/index.php and the tests need
  */
 final readonly class Container
 {
@@ -28,26 +26,16 @@ final readonly class Container
         );
     }
 
-    public function router(): Router
+    /**
+     * The framework's wiring of the service, from the environment: public/index.php adds its
+     * logger, the tests leave the context unsigned
+     */
+    public function kernelBuilder(): KernelBuilder
     {
-        $router = $this->container->get(Router::class);
+        $builder = $this->container->get(KernelBuilder::class);
 
-        return $router instanceof Router ? $router : throw new \LogicException('No Router in the container');
-    }
-
-    public function messages(): Messages
-    {
-        $messages = $this->container->get(Messages::class);
-
-        return $messages instanceof Messages ? $messages : throw new \LogicException('No Messages in the container');
-    }
-
-    public function emulator(): EmulatorConfig
-    {
-        $emulator = $this->container->get(EmulatorConfig::class);
-
-        return $emulator instanceof EmulatorConfig
-            ? $emulator
-            : throw new \LogicException('No EmulatorConfig in the container');
+        return $builder instanceof KernelBuilder
+            ? $builder
+            : throw new \LogicException('No KernelBuilder in the container');
     }
 }
