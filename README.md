@@ -18,8 +18,8 @@ The service needs PHP 8.4 or later (lazy objects), with the `mbstring` and `xml`
 
 | Path | Role |
 |---|---|
-| `public/index.php` | entry point: the framework's `KernelBuilder`, with the logger, `CONTEXT_SECRET`, and the URLs and emulator of the environment |
-| `config/container.php` | the routes and controllers (PHP-DI, lazy controllers), the messages, the environment |
+| `public/index.php` | entry point: the container's `KernelBuilder`, with the logger |
+| `config/container.php` | the framework's `KernelBuilder` from the environment (`CONTEXT_SECRET`, `SERVICE_URL`...), the routes and controllers (PHP-DI, lazy controllers), the messages |
 | `config/pages/home.xml` | the home page (`type="template"`) |
 | `config/messages.xml`, `src/AppMessage.php` | the texts shown on screen, and their enum |
 | `src/Controller/HomeController.php` | the home screen's logic |
@@ -55,6 +55,11 @@ machine with a local gateway and Minitel emulator, run it in its own Docker stac
    echo "CONTEXT_SECRET=$(openssl rand -hex 32)" > .env   # key signing the context
    docker compose up -d --build
    ```
+   The service fails without `CONTEXT_SECRET`, the key signing the context it gives the
+   gateway (each service its own). Without `SERVICE_URL`, it builds its URLs from each
+   request's host (and `X-Forwarded-Proto` from `TRUSTED_PROXIES`), as the gateway and
+   browsers reach it at different hosts here; elsewhere, set it in `.env` to its public URL
+   (e.g. `SERVICE_URL=https://minitel.example.org`).
    The service's folder is mounted as it is, `vendor/` included: what you change (code,
    pages, `composer install`/`update`) is served right away, without rebuilding.
    On the stack's network, it's named after its folder, in lowercase (Compose's project name:

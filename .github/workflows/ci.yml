@@ -1,13 +1,14 @@
 name: CI
 
 # Creates a service from the skeleton, as its users do (composer create-project), and runs
-# its checks. It gets the framework's main (remi-san/minipavi-service), so a run also
-# catches a framework change breaking the skeleton.
+# its checks: with its composer.lock (create), and with the newest dependencies its
+# composer.json allows (update), which also serves a request.
 on:
   push:
     branches: [main]
   pull_request:
-  # The framework changes without the skeleton: check it every week too
+  # The framework (remi-san/minipavi-service ^0.3) and the other dependencies are released
+  # without the skeleton: check it every week too
   schedule:
     - cron: '0 6 * * 1'
 
@@ -55,3 +56,39 @@ jobs:
       - name: Tests
         working-directory: ${{ runner.temp }}/Created
         run: composer test
+
+  update:
+    name: Update the dependencies and serve a request
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, simplexml, dom
+          coverage: none
+
+      - name: Create
+        run: >
+          composer create-project remi-san/minipavi-service-skeleton "$RUNNER_TEMP/Created"
+          --repository='{"type": "path", "url": ".", "options": {"symlink": false}}'
+          --stability=dev --no-interaction --no-progress
+
+      # The newest releases composer.json allows, rather than composer.lock's
+      - name: Update
+        working-directory: ${{ runner.temp }}/Created
+        run: composer update --no-interaction --no-progress
+
+      - name: Tests
+        working-directory: ${{ runner.temp }}/Created
+        run: composer test
+
+      # public/index.php as served (PHP's built-in server sends it every request), with the
+      # environment it needs: the HTML view of the home page, a Minitel screen
+      - name: Request
+        working-directory: ${{ runner.temp }}/Created
+        run: |
+          CONTEXT_SECRET="$(openssl rand -hex 32)" php -S 127.0.0.1:8080 -t public public/index.php &
+          sleep 1
+          curl --fail --silent --show-error http://127.0.0.1:8080/web | grep --quiet 'class="minitel"'

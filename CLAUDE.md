@@ -12,8 +12,10 @@ What `composer create-project` copies is the service someone starts from: keep i
 working and commented, and keep anything else (this file, the README, CI) out of it through
 `.gitattributes` (`export-ignore`).
 
-It requires the framework's `dev-main`, so a framework change can break it without any change
-here: CI also runs every week.
+It requires the framework's `^0.3` releases: CI checks it with `composer.lock`, and with the
+newest releases `composer.json` allows (`composer update`, then the tests and a request to
+`public/index.php`), every week too, as a framework release can break it without any change
+here.
 
 ## Workflow for a change
 

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Container;
-use MiniPaviService\Http\KernelBuilder;
 use Monolog\Formatter\LineFormatter;
 use Monolog\Handler\ErrorLogHandler;
 use Monolog\Logger;
@@ -14,9 +13,6 @@ require __DIR__ . '/../vendor/autoload.php';
 // Errors go to the log, not to the Minitel: PHP's display_errors is off (php.ini-production,
 // and the stack's PHP configuration)
 error_reporting(E_ERROR);
-
-// The service's routes and controllers (config/container.php, shared with the tests)
-$container = Container::build();
 
 // Errors and connections go to PHP's error log (docker compose logs services), with Monolog: a
 // line per record, the exception's trace included (error_log() adds the date)
@@ -29,15 +25,10 @@ $errorLog->setFormatter(
     ),
 );
 
-// The framework's wiring (gateway, browsers asking /web, the emulator for the others),
-// with the service's logger, the required CONTEXT_SECRET for signing context, and the URLs
-// and emulator from the web server's environment
-// (config/container.php)
-KernelBuilder::for($container->router(), $container->messages())
+// The framework's wiring of the service, from the environment (config/container.php, shared
+// with the tests: it fails without CONTEXT_SECRET), with the service's logger
+Container::build()
+    ->kernelBuilder()
     ->withLogger(new Logger('service', [$errorLog]))
-    //->withContextKey((string) getenv('CONTEXT_SECRET')) // use this in prod
-    ->withUnsignedContext()
-    ->withRequestUrl($container->requestUrl())
-    ->withEmulator($container->emulator())
     ->build()
     ->run();

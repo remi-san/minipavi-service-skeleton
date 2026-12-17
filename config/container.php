@@ -2,15 +2,16 @@
 
 declare(strict_types=1);
 
-// Definitions of the service's PHP-DI container (App\Container), whose Router has every route.
-// Used by public/index.php, and by the tests (tests/), so they run the service as served.
+// Definitions of the service's PHP-DI container (App\Container): its KernelBuilder, with the
+// Router having every route. Used by public/index.php, and by the tests (tests/), so they run
+// the service as served.
 
 use App\AppMessage;
 use App\Controller\HomeController;
 use MiniPaviService\Core\Routing\Router;
 use MiniPaviService\Core\Routing\RouterBuilder;
 use MiniPaviService\Http\Emulator\EmulatorConfig;
-use MiniPaviService\Http\Url\RequestUrl;
+use MiniPaviService\Http\KernelBuilder;
 use MiniPaviService\Message\FrameworkMessage;
 use MiniPaviService\Message\Messages;
 use MiniPaviService\Message\MessagesXmlParser;
@@ -32,8 +33,23 @@ $env = static function (string $name): ?string {
 // Controllers are lazy: the router gets proxies, and a controller is only built, and its pages
 // parsed, when its route runs (PHP 8.4's native lazy objects)
 return [
-    // The web server's environment, read here: the framework doesn't read it itself
-    RequestUrl::class => create()->constructor($env('SERVICE_URL'), $env('TRUSTED_PROXIES') ?? ''),
+    // The framework's wiring (gateway, browsers asking /web, the emulator for the others), from
+    // the web server's environment, read here: the framework doesn't read it itself.
+    // The context is signed with CONTEXT_SECRET: build() fails without it (tests leave it
+    // unsigned). The service's URL is SERVICE_URL or, without it, each request's host (local
+    // development, where the gateway and browsers reach the service at different hosts)
+    KernelBuilder::class => factory(static function (Router $router, Messages $messages, EmulatorConfig $emulator) use (
+        $env,
+    ): KernelBuilder {
+        $builder = KernelBuilder::for($router, $messages)->withContextKey($env('CONTEXT_SECRET') ?? '')->withEmulator(
+            $emulator,
+        );
+        $serviceUrl = $env('SERVICE_URL');
+
+        return $serviceUrl !== null
+            ? $builder->withServiceUrl($serviceUrl)
+            : $builder->withServiceUrlFromRequest($env('TRUSTED_PROXIES') ?? '');
+    }),
     EmulatorConfig::class => factory(static fn() => EmulatorConfig::fromValues(
         $env('EMULATOR_URL'),
         $env('GATEWAY_URL'),
