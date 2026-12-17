@@ -29,15 +29,16 @@ $errorLog->setFormatter(
     ),
 );
 
-// The framework's wiring (gateway, browsers asking /web, the emulator for the others),
-// with the service's logger, the required CONTEXT_SECRET for signing context, and the URLs
-// and emulator from the web server's environment
-// (config/container.php)
-KernelBuilder::for($container->router(), $container->messages())
+// The framework's wiring (gateway, browsers asking /web, the emulator for the others), with the
+// service's logger, the context signed with CONTEXT_SECRET (build() fails without it), the
+// service's URL (SERVICE_URL, or each request's host without it: local development) and the
+// emulator, from the web server's environment
+$serviceUrl = (string) getenv('SERVICE_URL');
+$kernel = KernelBuilder::for($container->router(), $container->messages())
     ->withLogger(new Logger('service', [$errorLog]))
-    //->withContextKey((string) getenv('CONTEXT_SECRET')) // use this in prod
-    ->withUnsignedContext()
-    ->withRequestUrl($container->requestUrl())
-    ->withEmulator($container->emulator())
-    ->build()
-    ->run();
+    ->withContextKey((string) getenv('CONTEXT_SECRET'))
+    ->withEmulator($container->emulator());
+$kernel = $serviceUrl !== ''
+    ? $kernel->withServiceUrl($serviceUrl)
+    : $kernel->withServiceUrlFromRequest((string) getenv('TRUSTED_PROXIES'));
+$kernel->build()->run();

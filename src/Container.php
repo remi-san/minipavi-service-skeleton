@@ -7,7 +7,6 @@ namespace App;
 use DI\ContainerBuilder;
 use MiniPaviService\Core\Routing\Router;
 use MiniPaviService\Http\Emulator\EmulatorConfig;
-use MiniPaviService\Http\Url\RequestUrl;
 use MiniPaviService\Message\Messages;
 
 /**
@@ -41,13 +40,6 @@ final readonly class Container
         $messages = $this->container->get(Messages::class);
 
         return $messages instanceof Messages ? $messages : throw new \LogicException('No Messages in the container');
-    }
-
-    public function requestUrl(): RequestUrl
-    {
-        $url = $this->container->get(RequestUrl::class);
-
-        return $url instanceof RequestUrl ? $url : throw new \LogicException('No RequestUrl in the container');
     }
 
     public function emulator(): EmulatorConfig

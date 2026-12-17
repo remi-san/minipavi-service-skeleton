@@ -20,7 +20,9 @@ final class HomeTest extends TestCase
     protected function setUp(): void
     {
         $container = Container::build();
-        $this->tester = ServiceTester::for(KernelBuilder::for($container->router(), $container->messages()));
+        $this->tester = ServiceTester::for(
+            KernelBuilder::for($container->router(), $container->messages())->withUnsignedContext(),
+        );
     }
 
     public function testAsksForTheNameOnConnection(): void

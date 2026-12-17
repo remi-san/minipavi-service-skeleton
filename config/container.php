@@ -10,7 +10,6 @@ use App\Controller\HomeController;
 use MiniPaviService\Core\Routing\Router;
 use MiniPaviService\Core\Routing\RouterBuilder;
 use MiniPaviService\Http\Emulator\EmulatorConfig;
-use MiniPaviService\Http\Url\RequestUrl;
 use MiniPaviService\Message\FrameworkMessage;
 use MiniPaviService\Message\Messages;
 use MiniPaviService\Message\MessagesXmlParser;
@@ -33,7 +32,6 @@ $env = static function (string $name): ?string {
 // parsed, when its route runs (PHP 8.4's native lazy objects)
 return [
     // The web server's environment, read here: the framework doesn't read it itself
-    RequestUrl::class => create()->constructor($env('SERVICE_URL'), $env('TRUSTED_PROXIES') ?? ''),
     EmulatorConfig::class => factory(static fn() => EmulatorConfig::fromValues(
         $env('EMULATOR_URL'),
         $env('GATEWAY_URL'),
