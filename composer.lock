@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2a72629c1a68e512630fcc3298cc6ece",
+    "content-hash": "405f4dbbc9bd4ad17deddb48b83fb713",
     "packages": [
         {
             "name": "laravel/serializable-closure",
@@ -818,16 +818,16 @@
         },
         {
             "name": "remi-san/minipavi-service",
-            "version": "v0.3.0",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/remi-san/minipavi-service.git",
-                "reference": "79fb786dccb2d700f63c0cddc8872f89e1c739b2"
+                "reference": "f963feacca730771bb15443222eb7521802518ea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/remi-san/minipavi-service/zipball/79fb786dccb2d700f63c0cddc8872f89e1c739b2",
-                "reference": "79fb786dccb2d700f63c0cddc8872f89e1c739b2",
+                "url": "https://api.github.com/repos/remi-san/minipavi-service/zipball/f963feacca730771bb15443222eb7521802518ea",
+                "reference": "f963feacca730771bb15443222eb7521802518ea",
                 "shasum": ""
             },
             "require": {
@@ -876,10 +876,10 @@
             "description": "Framework for Minitel services on MiniPavi: XML pages and templates, controllers, routing",
             "support": {
                 "issues": "https://github.com/remi-san/minipavi-service/issues",
-                "source": "https://github.com/remi-san/minipavi-service/tree/v0.3.0"
+                "source": "https://github.com/remi-san/minipavi-service/tree/v0.4.0"
             },
-            "time": "2026-12-17T10:35:11+00:00",
-            "published-time": "2026-12-17T10:35:49+00:00"
+            "time": "2026-12-18T07:17:50+00:00",
+            "published-time": "2026-12-18T07:18:04+00:00"
         },
         {
             "name": "symfony/console",

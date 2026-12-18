@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # The framework (remi-san/minipavi-service ^0.3) and the other dependencies are released
+  # The framework (remi-san/minipavi-service ^0.4) and the other dependencies are released
   # without the skeleton: check it every week too
   schedule:
     - cron: '0 6 * * 1'

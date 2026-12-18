@@ -25,11 +25,11 @@ composer analyse   # Mago's linter and static analyzer (mago.toml)
 
 ## Updating the framework
 
-The service requires the framework as `^0.N` (e.g. `^0.3`). In 0.x, a new minor version may
+The service requires the framework as `^0.N` (e.g. `^0.4`). In 0.x, a new minor version may
 bring breaking changes, a patch version only features and fixes: `composer update` stays
 within the minor version required. To move to the next one, read its
 [release notes](https://github.com/remi-san/minipavi-service/releases), which list the
-breaking changes first, then require it (`composer require remi-san/minipavi-service:^0.4`),
+breaking changes first, then require it (`composer require remi-san/minipavi-service:^0.5`),
 and run the checks.
 
 ## Working on the framework and the service together
