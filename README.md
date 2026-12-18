@@ -9,11 +9,12 @@ stack.
 ## Creating a service
 
 ```sh
-composer create-project remi-san/minipavi-service-skeleton MyService --stability=dev
+composer create-project remi-san/minipavi-service-skeleton MyService
 ```
 
-It comes from [Packagist](https://packagist.org/packages/remi-san/minipavi-service-skeleton);
-`--stability=dev` takes the skeleton's `main`. The service needs PHP 8.4 or later (lazy
+It comes from [Packagist](https://packagist.org/packages/remi-san/minipavi-service-skeleton),
+at the skeleton's latest release, numbered after the framework's (`v0.4.x` requires
+`minipavi-service` `^0.4`). The service needs PHP 8.4 or later (lazy
 objects), with the `mbstring` and `xml` extensions.
 
 To run it with a local gateway and Minitel emulator, beside

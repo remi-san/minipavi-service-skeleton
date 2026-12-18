@@ -20,6 +20,12 @@ newest releases `composer.json` allows (`composer update`, then the tests and a 
 `public/index.php`), every week too, as a framework release can break it without any change
 here.
 
+Its releases are numbered after the framework's: `v0.N.x` requires `minipavi-service`
+`^0.N`. Moving to a new framework minor version (`^0.5`) is released as `v0.5.0`; a change
+within one is a patch (`v0.4.1`). The user tags a release on `main` once its PR is merged
+(`git tag v0.N.x && git push origin v0.N.x`), and Packagist offers it to `composer
+create-project`.
+
 ## Workflow for a change
 
 Work is tracked in GitHub issues on this repository. For each issue:
